@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lập trình Website cơ bản</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #1c62cc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .assistant-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #4285f4, #34a853, #fbbc04, #ea4335);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .header h1 {
+            color: #202124;
+            font-size: 2em;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .header p {
+            color: #5f6368;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #202124;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            resize: vertical;
+            min-height: 180px;
+            color: #202124;
+        }
+
+        textarea:hover {
+            border-color: #bdc1c6;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4f78b9;
+            box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.1);
+        }
+
+        .char-count {
+            text-align: right;
+            color: #5f6368;
+            font-size: 0.85em;
+            margin-top: 6px;
+        }
+
+        .mic-button {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ea4335, #fbbc04);
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(234, 67, 53, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .mic-button:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(234, 67, 53, 0.4);
+        }
+
+        .mic-button:active:not(:disabled) {
+            transform: scale(1.05);
+        }
+
+        .mic-button.listening {
+            background: linear-gradient(135deg, #34a853, #4285f4);
+            animation: pulse-mic 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-mic {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 4px 12px rgba(52, 168, 83, 0.3);
+            }
+            50% { 
+                transform: scale(1.1);
+                box-shadow: 0 6px 20px rgba(52, 168, 83, 0.6);
+            }
+        }
+
+        .mic-button:disabled {
+            background: #dadce0;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .mic-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .mic-status {
+            font-size: 0.9em;
+            color: #5f6368;
+            margin-top: 8px;
+            min-height: 20px;
+        }
+
+        .mic-status.active {
+            color: #34a853;
+            font-weight: 500;
+        }
+
+        .mic-status.error {
+            color: #ea4335;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .btn-speak {
+            background: #4285f4;
+            color: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+        }
+
+        .btn-speak:hover:not(:disabled) {
+            background: #3367d6;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+            transform: translateY(-1px);
+        }
+
+        .btn-speak:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-speak:disabled {
+            background: #dadce0;
+            color: #5f6368;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-stop {
+            background: #ea4335;
+            color: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+        }
+
+        .btn-stop:hover:not(:disabled) {
+            background: #d33828;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+            transform: translateY(-1px);
+        }
+
+        .btn-stop:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-stop:disabled {
+            background: #dadce0;
+            color: #5f6368;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .voice-wave {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin: 20px 0;
+            height: 60px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .voice-wave.show {
+            opacity: 1;
+        }
+
+        .voice-bar {
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, #4285f4, #34a853);
+            border-radius: 2px;
+            animation: wave 1.2s ease-in-out infinite;
+            animation-play-state: paused;
+        }
+
+        .voice-wave.show .voice-bar {
+            animation-play-state: running;
+        }
+
+        .voice-bar:nth-child(1) { animation-delay: 0s; }
+        .voice-bar:nth-child(2) { animation-delay: 0.1s; }
+        .voice-bar:nth-child(3) { animation-delay: 0.2s; }
+        .voice-bar:nth-child(4) { animation-delay: 0.3s; }
+        .voice-bar:nth-child(5) { animation-delay: 0.4s; }
+        .voice-bar:nth-child(6) { animation-delay: 0.3s; }
+        .voice-bar:nth-child(7) { animation-delay: 0.2s; }
+        .voice-bar:nth-child(8) { animation-delay: 0.1s; }
+
+        @keyframes wave {
+            0%, 100% { height: 20px; }
+            50% { height: 50px; }
+        }
+
+        .note {
+            background: #f8f9fa;
+            border-left: 4px solid #4285f4;
+            padding: 16px;
+            margin-top: 24px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .note strong {
+            color: #202124;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .note ul {
+            margin-left: 20px;
+            margin-top: 8px;
+            color: #5f6368;
+        }
+
+        .note li {
+            margin-bottom: 4px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dadce0;
+            color: #5f6368;
+            font-size: 0.85em;
+        }
+
+        .copyright p {
+            margin: 4px 0;
+        }
+
+        .copyright a {
+            color: #4285f4;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .copyright a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container { 
+                padding: 24px; 
+                border-radius: 20px;
+            }
+            .header h1 { font-size: 1.6em; }
+            .button-group { flex-direction: column; }
+            .assistant-logo {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="assistant-logo">🎤</div>
+            <h1>Giới Thiệu Bản Thân</h1>
+            <p>Trợ lý giọng nói</p>
+        </div>
+        
+        <form id="introForm">
+            <div class="form-group">
+                <label for="description">📝 Nội dung giới thiệu</label>
+                <textarea 
+                    id="description" 
+                    required 
+                    placeholder="Nhập hoặc đọc nội dung mà bạn muốn...&#10;"></textarea>
+                <div class="char-count" id="charCount">0 ký tự</div>
+            </div>
+
+            <div class="mic-container">
+                <button type="button" class="mic-button" id="micBtn" title="Nhấn để thu âm">
+                    🎙️
+                </button>
+                <div class="mic-status" id="micStatus">Nhấn mic để nói</div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-speak" id="speakBtn">
+                    <span>▶️</span>
+                    Đọc Giới Thiệu
+                </button>
+                <button type="button" class="btn-stop" id="stopBtn" disabled>
+                    <span>⏹️</span>
+                    Dừng Lại
+                </button>
+            </div>
+        </form>
+
+        <div class="voice-wave" id="voiceWave">
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+        </div>
+
+        <div class="note">
+            <strong>💡 Gợi ý nội dung:</strong>
+            <ul>
+                <li>Tên, tuổi và quê quán của bạn</li>
+                <li>Nghề nghiệp hoặc trường đang học</li>
+                <li>Sở thích và đam mê cá nhân</li>
+                <li>Tính cách, ưu điểm và nhược điểm</li>
+                <li>Mục tiêu và khát vọng trong tương lai</li>
+                <li>Lời chào kết thúc gây ấn tượng</li>
+            </ul>
+            <br>
+            <strong>🔊 Tính năng:</strong>
+            <ul>
+                <li><strong>🎙️ Nhận diện giọng nói</strong></li>
+                <li><strong>🔊 Giọng đọc tự nhiên</strong></li>
+                <li><strong>⌨️ Phím tắt:</strong> Nhấn Space (Cách) hoặc nhấn vào mic để bật/tắt mic</li>
+            </ul>
+        </div>
+
+        <div class="copyright">
+            <p>© 2025 Phát triển bởi <a href="https://www.facebook.com/bqv.1612/" target="_blank">Bùi Quang Vũ (Lucat)</a></p>
+            <p>Liên hệ: <a href="mailto:b.quangvu1612@gmail.com" target="_blank">b.quangvu1612@gmail.com</a></p>
+        </div>
+    </div>
+
+    <script>
+        const descriptionInput = document.getElementById('description');
+        const charCount = document.getElementById('charCount');
+        const speakBtn = document.getElementById('speakBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const voiceWave = document.getElementById('voiceWave');
+        const micBtn = document.getElementById('micBtn');
+        const micStatus = document.getElementById('micStatus');
+
+        let utterance = null;
+        let voices = [];
+        let recognition = null;
+        let isListening = false;
+
+        const hasSpeechRecognition = 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
+        const hasSpeechSynthesis = 'speechSynthesis' in window;
+
+        if (hasSpeechRecognition) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'vi-VN';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            let finalTranscript = '';
+            let interimTranscript = '';
+
+            recognition.onstart = () => {
+                isListening = true;
+                finalTranscript = '';
+                interimTranscript = '';
+                micBtn.classList.add('listening');
+                micStatus.textContent = '🎤 Đang nghe...';
+                micStatus.classList.remove('error');
+                micStatus.classList.add('active');
+            };
+
+            recognition.onresult = (event) => {
+                interimTranscript = '';
+                
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript + ' ';
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+
+                descriptionInput.value = finalTranscript + interimTranscript;
+                charCount.textContent = `${descriptionInput.value.length} ký tự`;
+                descriptionInput.scrollTop = descriptionInput.scrollHeight;
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                
+                if (event.error === 'no-speech') {
+                    micStatus.textContent = '⚠️ Không nghe thấy giọng nói!';
+                    micStatus.classList.add('error');
+                } else if (event.error === 'not-allowed') {
+                    micStatus.textContent = '❌ Quyền mic bị từ chối!';
+                    micStatus.classList.add('error');
+                } else {
+                    micStatus.textContent = '❌ Lỗi: ' + event.error;
+                    micStatus.classList.add('error');
+                }
+                
+                stopListening();
+            };
+
+            recognition.onend = () => {
+                if (isListening) {
+                    try {
+                        recognition.start();
+                    } catch (e) {
+                        stopListening();
+                    }
+                }
+            };
+
+        } else {
+            micBtn.disabled = true;
+            micStatus.textContent = '❌ Mic không khả dụng!';
+            micStatus.classList.add('error');
+        }
+
+        micBtn.addEventListener('click', () => {
+            if (!recognition) return;
+
+            if (isListening) {
+                stopListening();
+            } else {
+                descriptionInput.value = '';
+                charCount.textContent = '0 ký tự';
+                startListening();
+            }
+        });
+
+        function startListening() {
+            try {
+                recognition.start();
+            } catch (e) {
+                console.error('Failed to start recognition:', e);
+                micStatus.textContent = '❌ Không thể khởi động mic!';
+                micStatus.classList.add('error');
+            }
+        }
+
+        function stopListening() {
+            isListening = false;
+            if (recognition) {
+                recognition.stop();
+            }
+            micBtn.classList.remove('listening');
+            micStatus.textContent = 'Nhấn mic để nói';
+            micStatus.classList.remove('active');
+            micStatus.classList.remove('error');
+        }
+
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+        }
+        
+        if (hasSpeechSynthesis) {
+            loadVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        } else {
+            speakBtn.disabled = true;
+            speakBtn.textContent = '❌ Không hỗ trợ đọc!';
+        }
+
+        descriptionInput.addEventListener('input', function () {
+            charCount.textContent = `${this.value.length} ký tự`;
+        });
+
+        speakBtn.addEventListener('click', function () {
+            const text = descriptionInput.value.trim();
+
+            if (!text) {
+                alert('Vui lòng nhập nội dung cần đọc!');
+                return;
+            }
+
+            if (!hasSpeechSynthesis) {
+                alert('Trình duyệt không hỗ trợ Text-to-Speech!');
+                return;
+            }
+
+            if (isListening) {
+                stopListening();
+            }
+
+            stopSpeak();
+            startSpeaking(text);
+        });
+
+        function startSpeaking(text) {
+            utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'vi-VN';
+            utterance.rate = 1;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+
+            const viVoice = voices.find(v =>
+                v.lang === 'vi-VN' && v.name.toLowerCase().includes('google')
+            ) || voices.find(v => v.lang === 'vi-VN') 
+              || voices.find(v => v.lang.startsWith('vi'));
+            
+            if (viVoice) {
+                utterance.voice = viVoice;
+            }
+
+            utterance.onstart = () => {
+                voiceWave.classList.add('show');
+                speakBtn.disabled = true;
+                stopBtn.disabled = false;
+            };
+
+            utterance.onend = finishSpeak;
+            utterance.onerror = (e) => {
+                finishSpeak();
+                console.error('Speech error:', e);
+                if (e.error === 'synthesis-unavailable' || e.error === 'synthesis-failed') {
+                    alert('Không thể phát giọng nói. Vui lòng thử lại!');
+                }
+            };
+
+            speechSynthesis.speak(utterance);
+        }
+
+        stopBtn.addEventListener('click', stopSpeak);
+
+        function stopSpeak() {
+            if (speechSynthesis.speaking || speechSynthesis.pending) {
+                speechSynthesis.cancel();
+            }
+            finishSpeak();
+        }
+
+        function finishSpeak() {
+            voiceWave.classList.remove('show');
+            speakBtn.disabled = false;
+            stopBtn.disabled = true;
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            if (isListening && recognition) {
+                recognition.stop();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && e.target !== descriptionInput && recognition && !micBtn.disabled) {
+                e.preventDefault();
+                micBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
